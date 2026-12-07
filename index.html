@@ -1,771 +1,386 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Celena Belén Gómez — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celena Belén Gómez · Ciencia de Datos e IA</title>
+<meta name="description" content="Portfolio de Celena Belén Gómez: estudiante de Ciencia de Datos e Inteligencia Artificial. Proyectos de datos, IA y desarrollo web con impacto social.">
+<meta name="theme-color" content="#0D0A08">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0d0a14;
-    --surface: #13101e;
-    --violet: #a855f7;
-    --lila: #c084fc;
-    --lila-soft: #e9d5ff;
-    --pink: #f0abfc;
-    --white: #f5f0ff;
-    --muted: #7c6a9a;
-    --border: rgba(168,85,247,0.18);
-    --display: 'Cormorant Garamond', serif;
-    --body: 'Outfit', sans-serif;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--white); font-family: var(--body); font-weight: 300; overflow-x: hidden; }
+:root{--gold:#E6C28F;--gold2:#F2D7A6;--ink:#F3EBE2;--mute:#E0D0BC;--bg:#0D0A08}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
 
-  .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.12; pointer-events: none; z-index: 0; }
-  .blob-1 { width: 500px; height: 500px; background: #7c3aed; top: -100px; right: -100px; }
-  .blob-2 { width: 400px; height: 400px; background: #a855f7; bottom: 200px; left: -150px; }
-  .blob-3 { width: 300px; height: 300px; background: #ec4899; top: 50%; right: 10%; }
+/* fondo animado fijo, igual que CG Studio */
+.pgbg{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg);pointer-events:none}
+.hb{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;opacity:.3}
+.hb1{width:62vmax;height:62vmax;left:-18vmax;top:-26vmax;background:#C9964F;animation:hd1 19s ease-in-out infinite alternate}
+.hb2{width:52vmax;height:52vmax;right:-16vmax;top:6vmax;background:#B8695A;animation:hd2 23s ease-in-out infinite alternate}
+.hb3{width:58vmax;height:58vmax;left:18vw;bottom:-34vmax;background:#8A5C33;animation:hd3 27s ease-in-out infinite alternate}
+@keyframes hd1{to{transform:translate(20vw,16vh) scale(1.2)}}
+@keyframes hd2{to{transform:translate(-18vw,12vh) scale(1.3)}}
+@keyframes hd3{to{transform:translate(14vw,-14vh) scale(1.15)}}
+.hdots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(242,215,166,.9) 0 1.2px,transparent 2px),radial-gradient(circle,rgba(242,215,166,.7) 0 1px,transparent 2px);background-size:180px 150px,260px 210px;background-position:0 0,70px 90px;opacity:.28;animation:htw 5s ease-in-out infinite alternate}
+@keyframes htw{from{opacity:.12}to{opacity:.4}}
+.page{position:relative;z-index:1}
 
-  .container { max-width: 960px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+/* navegación */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:rgba(13,10,8,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,194,143,.14)}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.nav .brand img{width:38px;height:38px;border-radius:50%}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500;color:var(--mute)}
+.nav ul a:hover{color:var(--gold2)}
+.pill{display:inline-block;border:1px solid rgba(230,194,143,.7);color:var(--gold2);border-radius:999px;padding:10px 22px;font-weight:600;font-size:15px;transition:background .25s,color .25s}
+.pill:hover{background:var(--gold);color:#1A120C}
+.pill.solid{background:#8A5C33;border-color:#8A5C33;color:#FFF7EE}
+.pill.solid:hover{background:#A06C3B;border-color:#A06C3B;color:#fff}
+@media (max-width:820px){.nav ul{display:none}.hero .scroll{display:none}}
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-    padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center;
-    background: rgba(13,10,20,0.7); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
-  }
-  .nav-logo { font-family: var(--display); font-size: 1.1rem; font-weight: 600; color: var(--lila-soft); letter-spacing: 0.05em; text-decoration: none; }
-  .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
-  .nav-links a { font-size: 0.78rem; font-weight: 400; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.25s; }
-  .nav-links a:hover { color: var(--lila); }
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(64px,10vw,120px) 0}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h2{font-size:clamp(34px,5.2vw,58px);line-height:1.08;font-weight:700;letter-spacing:-.025em;margin-top:12px}
+.lead{color:var(--mute);font-size:clamp(17px,1.6vw,20px);max-width:720px;margin-top:16px}
+.gold{background:linear-gradient(90deg,#F6E1B8,#D3A25E,#F6E1B8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
 
-  .lang-btn {
-    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.15em;
-    padding: 0.35rem 0.9rem; border: 1px solid var(--border); background: transparent;
-    color: var(--lila); cursor: pointer; font-family: var(--body); border-radius: 2px;
-    transition: all 0.25s;
-  }
-  .lang-btn:hover { background: rgba(168,85,247,0.1); border-color: var(--lila); }
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 0 80px;position:relative}
+.hero .scrim{position:absolute;inset:0;background:radial-gradient(62% 52% at 50% 50%,rgba(13,10,8,.7),rgba(13,10,8,.25) 70%,transparent 100%);pointer-events:none}
+.hero .in{position:relative}
+.hero h1{font-size:clamp(46px,9vw,124px);font-weight:800;line-height:1;letter-spacing:-.045em;padding:0 .1em .1em}
+.hero .role{margin-top:22px;font-size:clamp(14px,1.7vw,21px);letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.hero p.sub{margin:22px auto 0;max-width:680px;font-size:clamp(17px,1.8vw,22px);color:var(--ink);text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.hero .btns{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .scroll{position:absolute;bottom:26px;left:0;right:0;font-size:14px;letter-spacing:.3em;color:var(--gold)}
+@keyframes hin{from{opacity:0;transform:translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.hi{animation:hin 1.4s cubic-bezier(.2,.8,.2,1) backwards}
+.hi1{animation-delay:.1s}.hi2{animation-delay:.8s}.hi3{animation-delay:1.5s}.hi4{animation-delay:2.1s}.hi5{animation-delay:2.7s}
 
-  /* HERO */
-  .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 0 5rem; position: relative; }
-  .hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center; width: 100%; }
-  @media (max-width: 640px) { .hero-inner { grid-template-columns: 1fr; } .hero-avatar { display: none; } }
+/* glass cards */
+.card{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;padding:30px;border:1px solid rgba(230,194,143,.22);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card::before{content:'';position:absolute;inset:-35%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 22% 18%,rgba(255,235,200,.16),transparent 42%),radial-gradient(circle at 85% 92%,rgba(184,105,90,.22),transparent 48%);animation:cglow 16s ease-in-out infinite alternate}
+@keyframes cglow{to{transform:translate(8%,6%) rotate(14deg) scale(1.08)}}
+.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.t1{background:linear-gradient(145deg,#2B2015,#4F3A22);color:#F2D7A6}
+.t2{background:linear-gradient(145deg,#3A2120,#68403A);color:#F6CDBB}
+.t3{background:linear-gradient(145deg,#4A2F18,#8A5C30);color:#FFF1DD}
+.t4{background:linear-gradient(145deg,#0D0A08,#2E2218 60%,#4A3524);color:#E8C9A0}
+.t5{background:linear-gradient(145deg,#2E2420,#5C4538);color:#F3E1CD}
+.t6{background:linear-gradient(145deg,#4A2E2E,#7A5048);color:#FBDDD2}
+.card h3{font-size:clamp(22px,2.3vw,28px);line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.card p{font-size:17px;margin-top:10px;color:inherit;opacity:.95}
+.tag{display:block;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.9;margin-bottom:14px}
+.grid{display:grid;gap:22px;margin-top:44px}
+.g2{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 
-  .hero-eyebrow { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.35em; text-transform: uppercase; color: var(--violet); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.75rem; opacity: 0; animation: rise 0.8s 0.1s ease forwards; }
-  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--violet); box-shadow: 0 0 8px var(--violet); }
+/* sobre mí */
+.about{max-width:860px}
+.photo{position:relative;border-radius:36px;overflow:hidden;aspect-ratio:1/1.08;border:1px solid rgba(230,194,143,.4);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 80px rgba(201,150,79,.18)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(13,10,8,.45))}
+.about .txt p{color:var(--mute);margin-top:18px;font-size:clamp(18px,1.7vw,21px)}
+.about .txt blockquote{margin:22px 0 0;padding-left:18px;border-left:3px solid var(--gold);font-size:clamp(19px,2vw,24px);font-weight:600;color:var(--gold2);line-height:1.35}
 
-  .hero-name { font-family: var(--display); font-weight: 300; font-size: clamp(3.2rem, 8vw, 6.5rem); line-height: 1; margin-bottom: 0.5rem; color: var(--white); opacity: 0; animation: rise 0.8s 0.2s ease forwards; }
-  .hero-name em { font-style: italic; color: var(--lila); display: block; text-shadow: 0 0 60px rgba(192,132,252,0.4); }
 
-  .hero-subtitle { font-size: 0.8rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 2.5rem; opacity: 0; animation: rise 0.8s 0.3s ease forwards; }
+/* proyectos */
+.proj{padding:0;display:flex;flex-direction:column}
+.proj .shot{aspect-ratio:16/10;overflow:hidden;background:#1b1410;border-bottom:1px solid rgba(230,194,143,.18)}
+.proj .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.proj:hover .shot img{transform:scale(1.05)}
+.proj .body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.proj .body .go{margin-top:auto;padding-top:18px;font-weight:600;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:14px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid rgba(230,194,143,.35);background:rgba(13,10,8,.28);color:inherit}
+.chips.big span{font-size:16px;padding:8px 16px}
 
-  .hero-bio { font-size: 1rem; line-height: 1.85; color: rgba(245,240,255,0.7); max-width: 480px; margin-bottom: 2.5rem; opacity: 0; animation: rise 0.8s 0.4s ease forwards; }
+/* tarjeta QA sin captura */
+.proj .shot.qa{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:8px;padding:0 18px;background:linear-gradient(145deg,#171009,#3a2a1a)}
+.qs{text-align:center}.qs b{display:block;font-size:clamp(26px,3.2vw,40px);line-height:1.1;font-weight:700;background:linear-gradient(90deg,#F6E1B8,#D3A25E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qs span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.more{margin-top:34px;text-align:center}
 
-  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: rise 0.8s 0.5s ease forwards; }
+/* experiencia / formación */
+.tl{margin-top:44px;display:grid;gap:22px}
+.item{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:28px;border-radius:28px;border:1px solid rgba(230,194,143,.2);background:rgba(243,235,226,.05)}
+.item .when{color:var(--gold);font-weight:600;font-size:16px}
+.item .when small{display:block;font-weight:400;color:var(--mute);font-size:15px;margin-top:4px}
+.item h3{font-size:clamp(20px,2.2vw,26px);line-height:1.25;font-weight:700}
+.item .org{color:var(--gold2);font-weight:500;margin-top:4px}
+.item p{color:var(--mute);margin-top:12px}
+@media (max-width:700px){.item{grid-template-columns:1fr;gap:8px;padding:22px}}
+.badge{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:rgba(230,194,143,.16);color:var(--gold2);margin-left:10px;vertical-align:middle}
+.sub-h{margin:56px 0 0;font-size:clamp(22px,2.4vw,30px);font-weight:700;letter-spacing:-.01em}
+.cert h3{font-size:clamp(19px,2vw,23px)}
+.cert p{font-size:16px}
+.cert .org{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:8px}
 
-  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; font-family: var(--body); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.3s ease; cursor: pointer; border: none; }
-  .btn-primary { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; box-shadow: 0 4px 24px rgba(168,85,247,0.35); }
-  .btn-primary:hover { box-shadow: 0 6px 32px rgba(168,85,247,0.55); transform: translateY(-2px); }
-  .btn-ghost { background: transparent; color: var(--lila); border: 1px solid var(--border); }
-  .btn-ghost:hover { background: rgba(168,85,247,0.08); border-color: var(--lila); transform: translateY(-2px); }
+/* contacto */
+.cform{display:grid;gap:16px;text-align:left;max-width:640px;margin:34px auto 0}
+.cform label{display:block;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.cform input,.cform textarea{width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(230,194,143,.3);background:rgba(13,10,8,.55);color:var(--ink);font:inherit;font-size:17px;outline:none;transition:border-color .25s}
+.cform input:focus,.cform textarea:focus{border-color:var(--gold)}
+.cform textarea{resize:vertical;min-height:140px}
+.cform button{cursor:pointer;font:inherit;font-weight:600;font-size:17px}
+#formMsg{display:none;text-align:center;font-size:16px;color:var(--gold2);padding:12px;border:1px solid rgba(230,194,143,.3);border-radius:14px}
+.cta .or{margin-top:34px;color:var(--mute);font-size:16px}
+.cta{text-align:center;border-radius:40px;padding:clamp(40px,7vw,84px) clamp(22px,5vw,60px);border:1px solid rgba(230,194,143,.3);background:linear-gradient(145deg,rgba(74,47,24,.75),rgba(13,10,8,.7) 70%);position:relative;overflow:hidden;isolation:isolate}
+.cta::before{content:'';position:absolute;inset:-30%;z-index:-1;background:radial-gradient(circle at 20% 15%,rgba(201,150,79,.3),transparent 45%),radial-gradient(circle at 85% 90%,rgba(184,105,90,.3),transparent 45%);animation:cglow 16s ease-in-out infinite alternate}
+.cta .lead{margin-left:auto;margin-right:auto}
+.cta .btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{padding:36px 0 56px;text-align:center;color:var(--mute);font-size:15px}
+footer q{display:block;font-size:clamp(18px,2vw,22px);color:var(--gold2);font-weight:500;margin-bottom:14px;quotes:none}
 
-  .hero-avatar { position: relative; width: 200px; height: 200px; opacity: 0; animation: rise 1s 0.6s ease forwards; }
-  .avatar-ring { position: absolute; inset: -12px; border-radius: 50%; border: 1px solid var(--border); animation: spin 20s linear infinite; }
-  .avatar-ring::before { content: ''; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; background: var(--violet); border-radius: 50%; box-shadow: 0 0 10px var(--violet); transform: translateX(-50%); }
-  .avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, #1a1528, #2d1f4e); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 40px rgba(168,85,247,0.2); }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* SECTIONS */
-  section { padding: 6rem 0; position: relative; z-index: 1; }
-  .section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 3.5rem; }
-  .section-tag { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.4em; text-transform: uppercase; color: var(--violet); white-space: nowrap; }
-  .section-title { font-family: var(--display); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 300; color: var(--white); }
-  .section-line { flex: 1; height: 1px; background: linear-gradient(to right, var(--border), transparent); }
-  .divider { height: 1px; background: linear-gradient(to right, transparent, var(--border), transparent); position: relative; z-index: 1; }
-
-  /* ABOUT */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-  @media (max-width: 640px) { .about-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
-
-  .about-phrase {
-    font-family: var(--display); font-style: italic; font-size: clamp(1.6rem, 3vw, 2.2rem);
-    font-weight: 300; line-height: 1.3; color: var(--lila);
-    text-shadow: 0 0 40px rgba(192,132,252,0.3);
-    border-left: 2px solid var(--violet); padding-left: 1.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .about-text { font-size: 0.95rem; line-height: 1.9; color: rgba(245,240,255,0.72); margin-bottom: 1.25rem; }
-
-  .about-pillars { display: flex; flex-direction: column; gap: 1rem; }
-  .pillar {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
-    padding: 1.25rem 1.5rem; transition: border-color 0.3s, box-shadow 0.3s;
-  }
-  .pillar:hover { border-color: rgba(168,85,247,0.35); box-shadow: 0 4px 20px rgba(168,85,247,0.08); }
-  .pillar-title { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--violet); margin-bottom: 0.4rem; }
-  .pillar-desc { font-size: 0.85rem; line-height: 1.6; color: rgba(245,240,255,0.65); }
-
-  /* PROJECTS */
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
-
-  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 2rem; position: relative; overflow: hidden; transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; text-decoration: none; display: block; color: inherit; }
-  .project-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(168,85,247,0.06), transparent 60%); opacity: 0; transition: opacity 0.35s; }
-  .project-card:hover { transform: translateY(-6px); border-color: rgba(168,85,247,0.4); box-shadow: 0 16px 48px rgba(168,85,247,0.15); }
-  .project-card:hover::after { opacity: 1; }
-  .project-glow { position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: radial-gradient(circle, rgba(168,85,247,0.2), transparent 70%); border-radius: 50%; pointer-events: none; }
-  .project-num { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.3em; color: var(--violet); text-transform: uppercase; margin-bottom: 1rem; }
-  .project-name { font-family: var(--display); font-size: 1.7rem; font-weight: 600; color: var(--lila-soft); margin-bottom: 0.75rem; line-height: 1.1; }
-
-  .project-meta { margin-bottom: 1rem; }
-  .project-meta-row { display: flex; gap: 0.5rem; margin-bottom: 0.4rem; align-items: baseline; }
-  .project-meta-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--violet); min-width: 80px; flex-shrink: 0; }
-  .project-meta-text { font-size: 0.82rem; line-height: 1.6; color: rgba(245,240,255,0.65); }
-
-  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
-  .chip { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.25rem 0.65rem; border-radius: 100px; border: 1px solid var(--border); color: var(--muted); background: rgba(168,85,247,0.06); }
-  .project-link { font-size: 0.72rem; font-weight: 500; color: var(--lila); letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 0.4rem; }
-  .project-card:hover .project-link svg { transform: translate(3px, -3px); }
-  .project-link svg { transition: transform 0.2s; }
-
-  /* SKILLS */
-  .skills-layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.5rem; }
-  @media (max-width: 640px) { .skills-layout { grid-template-columns: 1fr; } }
-  @media (max-width: 900px) and (min-width: 641px) { .skills-layout { grid-template-columns: 1fr 1fr; } }
-
-  .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.75rem; transition: border-color 0.3s, box-shadow 0.3s; }
-  .skill-group:hover { border-color: rgba(168,85,247,0.35); box-shadow: 0 8px 32px rgba(168,85,247,0.08); }
-  .skill-group-icon { font-size: 1.3rem; margin-bottom: 0.75rem; }
-  .skill-group-title { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--violet); margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
-  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .skill-pill { font-size: 0.72rem; font-weight: 400; padding: 0.35rem 0.8rem; border-radius: 100px; background: rgba(168,85,247,0.08); border: 1px solid var(--border); color: rgba(245,240,255,0.8); transition: background 0.2s, color 0.2s, border-color 0.2s; }
-  .skill-pill:hover { background: rgba(168,85,247,0.18); color: var(--lila-soft); border-color: rgba(168,85,247,0.4); }
-
-  /* EDUCATION */
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; gap: 3rem; } }
-  .edu-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.3rem; }
-  .edu-name { font-family: var(--display); font-size: 1.15rem; font-weight: 400; color: var(--lila-soft); }
-  .edu-where { font-size: 0.75rem; font-weight: 400; color: var(--muted); letter-spacing: 0.08em; }
-  .edu-badge { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--violet); margin-top: 0.25rem; }
-  .edu-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 6px var(--violet); animation: pulse 2s infinite; }
-  .edu-sub { font-size: 0.78rem; color: rgba(245,240,255,0.45); line-height: 1.6; margin-top: 0.25rem; }
-
-  /* EXPERIENCE */
-  .exp-item { display: grid; grid-template-columns: 140px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
-  @media (max-width: 600px) { .exp-item { grid-template-columns: 1fr; gap: 0.75rem; } }
-  .exp-period { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; padding-top: 0.2rem; }
-  .exp-role { font-family: var(--display); font-size: 1.3rem; font-weight: 400; color: var(--white); margin-bottom: 0.25rem; }
-  .exp-company { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; color: var(--violet); text-transform: uppercase; margin-bottom: 1rem; }
-
-  /* LANGUAGES */
-  .lang-row { display: flex; flex-wrap: wrap; gap: 2.5rem; }
-  .lang-card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1.5rem 2rem; min-width: 160px; transition: border-color 0.3s; }
-  .lang-card:hover { border-color: rgba(168,85,247,0.35); }
-  .lang-name { font-family: var(--display); font-size: 1.3rem; font-weight: 400; color: var(--lila-soft); margin-bottom: 0.25rem; }
-  .lang-level { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
-  .lang-dots { display: flex; gap: 5px; }
-  .ldot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--border); background: transparent; }
-  .ldot.on { background: var(--violet); border-color: var(--violet); box-shadow: 0 0 8px rgba(168,85,247,0.5); }
-
-  /* CONTACT */
-  .contact-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .contact-card { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 1.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; text-decoration: none; color: var(--white); transition: all 0.3s ease; flex: 1; min-width: 200px; overflow: hidden; }
-  .contact-card:hover { border-color: rgba(168,85,247,0.45); background: rgba(168,85,247,0.06); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(168,85,247,0.12); }
-  .contact-icon { width: 38px; height: 38px; border-radius: 50%; background: rgba(168,85,247,0.12); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
-  .contact-label { font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.15rem; }
-  .contact-value { font-size: 0.82rem; color: var(--lila-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
-
-  /* FOOTER */
-  footer { border-top: 1px solid var(--border); padding: 3rem 0; text-align: center; position: relative; z-index: 1; }
-  .footer-quote { font-family: var(--display); font-style: italic; font-size: 1.3rem; font-weight: 300; color: var(--lila); margin-bottom: 1rem; text-shadow: 0 0 30px rgba(192,132,252,0.3); }
-  .footer-copy { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.15em; }
-
-  /* ANIMATIONS */
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
-  .reveal.up { opacity: 1; transform: none; }
-  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
-
-  /* HAMBURGER */
-  .hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 0.25rem;
-    background: none;
-    border: none;
-  }
-  .hamburger span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--lila);
-    border-radius: 2px;
-    transition: all 0.3s ease;
-  }
-  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .hamburger.open span:nth-child(2) { opacity: 0; }
-  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  @media (max-width: 768px) {
-    .hamburger { display: flex; }
-    .nav-links {
-      display: none;
-      position: fixed;
-      top: 60px; left: 0; right: 0;
-      background: rgba(13,10,20,0.97);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-      padding: 1rem 0;
-      z-index: 49;
-    }
-    .nav-links.open { display: flex; }
-    .nav-links li { width: 100%; text-align: center; }
-    .nav-links a {
-      display: block;
-      padding: 0.9rem 2rem;
-      font-size: 0.8rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .lang-btn { margin: 0.75rem auto 0.25rem; }
-    nav { padding: 1rem 1.5rem; }
-  }
+/* aparición suave al deslizar (si el navegador lo soporta) */
+@supports (animation-timeline:view()){
+  .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes rv{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.hb,.hdots,.gold,.card::before,.cta::before,.hi,.rv{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="pgbg"><i class="hb hb1"></i><i class="hb hb2"></i><i class="hb hb3"></i><i class="hdots"></i></div>
 
-<div class="blob blob-1"></div>
-<div class="blob blob-2"></div>
-<div class="blob blob-3"></div>
-
-<!-- NAV -->
-<nav>
-  <a class="nav-logo" href="#">Celena B. Gómez</a>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
-    <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
-    <li><a href="#habilidades" data-i18n="nav_skills">Habilidades</a></li>
-    <li><a href="#formacion" data-i18n="nav_education">Formación</a></li>
-    <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
-    <li><button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button></li>
+<div class="page">
+<nav class="nav">
+  <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="CG"><span>Celena B. Gómez</span></a>
+  <ul>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#formacion">Formación</a></li>
   </ul>
+  <a class="pill" href="#contacto">Contacto</a>
 </nav>
 
-<!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="container">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-eyebrow" data-i18n="hero_location">Buenos Aires, Argentina</div>
-        <h1 class="hero-name">
-          Celena<br>
-          <em>Belén Gómez</em>
-        </h1>
-        <p class="hero-subtitle" data-i18n="hero_subtitle">Data Science · IA · Tecnología con propósito</p>
-        <p class="hero-bio" data-i18n="hero_bio">
-          Curiosa por naturaleza. Aprendo construyendo, conecto disciplinas distintas y uso datos e inteligencia artificial para comprender patrones y construir tecnología que mejore la vida de las personas.
-        </p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="mailto:celenagomez.1712@gmail.com" data-i18n="hero_cta_contact">✉ Escribime</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/celena-gomez-535a353b3/" target="_blank">LinkedIn →</a>
-          <a class="btn btn-ghost" href="https://github.com/gomezcelena21" target="_blank">GitHub →</a>
-          <a class="btn btn-ghost" href="cv/C_Celena_Gomez.docx" download data-i18n="hero_cta_cv_word">⬇ CV Word</a>
-          <a class="btn btn-ghost" href="cv/Cv_imagen.pdf" download data-i18n="hero_cta_cv_pdf">⬇ CV PDF</a>
-        </div>
-      </div>
-      <div class="hero-avatar">
-        <div class="avatar-ring"></div>
-        <div class="avatar-inner">
-          <img src="img/celena.jpg" alt="Celena Gómez" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
-        </div>
-      </div>
+<header class="hero" id="inicio">
+  <div class="scrim"></div>
+  <div class="in wrap">
+    <h1 class="gold hi hi1">Celena Belén Gómez</h1>
+    <div class="role hi hi2">Ciencia de Datos · IA · QA Testing</div>
+    <p class="sub hi hi3">Estudio Ciencia de Datos e Inteligencia Artificial y construyo proyectos propios. Quiero crear tecnología para las personas.</p>
+    <div class="btns hi hi4">
+      <a class="pill" href="#proyectos">Proyectos</a>
+      <a class="pill" href="https://www.linkedin.com/in/celena-gomez/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="pill" href="https://github.com/gomezcelena21" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill" href="https://cgstudio-design.vercel.app/" target="_blank" rel="noopener">CG Studio</a>
+      <a class="pill solid" href="cv/CV-Celena-Belen-Gomez.pdf" download>Descargar CV PDF</a>
     </div>
   </div>
-</section>
+</header>
 
-<div class="divider"></div>
-
-<!-- ABOUT -->
 <section id="sobre-mi">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-tag">00</span>
-      <h2 class="section-title" data-i18n="about_title">Sobre mí</h2>
-      <div class="section-line"></div>
+  <div class="wrap">
+    <div class="about">
+      <div class="txt rv">
+        <div class="eyebrow">Sobre mí</div>
+        <h2>La tecnología tiene sentido cuando <span class="gold">mejora la vida de las personas.</span></h2>
+        <p>Desde chica tuve curiosidad por entender cómo funcionan las cosas. Esa curiosidad me llevó a descubrir la Ciencia de Datos y la Inteligencia Artificial como herramientas para comprender comportamientos, sistemas y personas.</p>
+        <p>Diseño mi propio recorrido de aprendizaje, conecto disciplinas que parecen no tener relación y construyo proyectos reales para entender en profundidad. Hoy estudio la Tecnicatura en Ciencia de Datos e Inteligencia Artificial y me formo en Big Data, QA y nube.</p>
+        <blockquote>Comprender patrones para construir con propósito.</blockquote>
+        <div class="chips big"><span>Lomas de Zamora, Buenos Aires</span><span>Presencial · Híbrido · Remoto</span></div>
+      </div>
     </div>
-    <div class="about-grid">
-      <div class="reveal">
-        <p class="about-phrase" data-i18n="about_phrase">"Comprender patrones para construir tecnología con propósito."</p>
-        <p class="about-text" data-i18n="about_p1">Desde pequeña tuve una curiosidad constante por entender cómo funcionan las cosas. Esa misma curiosidad me llevó, años después, a descubrir la Ciencia de Datos y la Inteligencia Artificial como herramientas para comprender comportamientos, sistemas y personas.</p>
-        <p class="about-text" data-i18n="about_p2">No espero que una institución me enseñe todo. Diseño mi propio recorrido de aprendizaje, conecto disciplinas que aparentemente no tienen relación, y construyo proyectos reales para entender en profundidad. Aprendo porque quiero comprender, no solo porque quiero saber hacer.</p>
-        <p class="about-text" data-i18n="about_p3">Hoy estoy formándome en Data Science y Big Data, con foco en IA aplicada, análisis de comportamientos y tecnología centrada en las personas. Mi objetivo no es una herramienta. Mi objetivo es el impacto.</p>
-      </div>
-      <div class="about-pillars reveal">
-        <div class="pillar">
-          <div class="pillar-title" data-i18n="pillar1_title">Curiosidad intelectual</div>
-          <div class="pillar-desc" data-i18n="pillar1_desc">Busco patrones, reglas y explicaciones en todo lo que me rodea. Esa tendencia hoy se expresa en Data Science e IA.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-title" data-i18n="pillar2_title">Aprendizaje autodirigido</div>
-          <div class="pillar-desc" data-i18n="pillar2_desc">Diseño mis propios programas de estudio. Uso IA como herramienta de aprendizaje y aprendo mediante proyectos reales.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-title" data-i18n="pillar3_title">Tecnología con propósito</div>
-          <div class="pillar-desc" data-i18n="pillar3_desc">La tecnología no es el objetivo. Es la herramienta para comprender, resolver problemas y generar impacto positivo en las personas.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-title" data-i18n="pillar4_title">Comprensión de patrones</div>
-          <div class="pillar-desc" data-i18n="pillar4_desc">Me interesa entender por qué ocurren las cosas, qué datos explican un comportamiento y cómo la IA puede ayudar a aprender mejor.</div>
-        </div>
-      </div>
+    <div class="grid g4">
+      <div class="card t1 rv"><span class="tag">01</span><h3>Curiosidad intelectual</h3><p>Busco patrones, reglas y explicaciones en todo lo que me rodea. Hoy eso se expresa en Datos e IA.</p></div>
+      <div class="card t2 rv"><span class="tag">02</span><h3>Aprendizaje autodirigido</h3><p>Armo mis propios programas de estudio y aprendo construyendo proyectos reales.</p></div>
+      <div class="card t3 rv"><span class="tag">03</span><h3>Tecnología con propósito</h3><p>La tecnología es la herramienta para resolver problemas y generar un impacto positivo en las personas.</p></div>
+      <div class="card t4 rv"><span class="tag">04</span><h3>Confiable y probada</h3><p>Quiero que lo que construyo sea confiable. Probar bien es parte del trabajo.</p></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- PROJECTS -->
 <section id="proyectos">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-tag">01</span>
-      <h2 class="section-title" data-i18n="projects_title">Proyectos destacados</h2>
-      <div class="section-line"></div>
+  <div class="wrap">
+    <div class="eyebrow">Proyectos</div>
+    <h2>Ideas que se convirtieron en <span class="gold">proyectos.</span></h2>
+    <p class="lead">Una selección de trabajos de datos, IA y desarrollo web, cada uno con un porqué.</p>
+    <div class="grid g3">
+      <a class="card proj t2 rv" href="https://gastronomia-ia.vercel.app/" target="_blank" rel="noopener">
+        <div class="shot"><img src="img/gastronomia.jpg" alt="Captura de GastronomIA" loading="lazy"></div>
+        <div class="body"><span class="tag">Plataforma con asistente</span><h3>GastronomIA</h3>
+          <p>Nació de una necesidad propia: con restricciones alimentarias, encontrar dónde comer sin riesgos es difícil. Recomienda lugares en las 24 jurisdicciones de Argentina con Foody, un asistente y una red neuronal propia que acierta 140 de 145 frases de prueba, incluso con errores de tipeo.</p>
+          <div class="chips"><span>Python</span><span>PostgreSQL/PostGIS</span><span>Docker</span><span>Gemini · Groq</span></div>
+          <span class="go">Ver proyecto →</span></div>
+      </a>
+      <a class="card proj t6 rv" href="https://gomezcelena21.github.io/EduContext/" target="_blank" rel="noopener">
+        <div class="shot"><img src="img/educontext.jpg" alt="Captura de EduContext" loading="lazy"></div>
+        <div class="body"><span class="tag">Plataforma educativa</span><h3>EduContext</h3>
+          <p>Te enseña a usar inteligencia artificial y te ayuda a armar los prompts que le das a la IA. Adapta las herramientas digitales a la profesión y a la vida real de cada usuario, con su chatbot integrado y foco en accesibilidad.</p>
+          <div class="chips"><span>IA aplicada</span><span>Chatbot</span><span>Accesibilidad</span></div>
+          <span class="go">Ver proyecto →</span></div>
+      </a>
+      <a class="card proj t3 rv" href="https://gomezcelena21.github.io/meli-analytics/" target="_blank" rel="noopener">
+        <div class="shot"><img src="img/meli.jpg" alt="Captura de Meli Analytics" loading="lazy"></div>
+        <div class="body"><span class="tag">Análisis de datos</span><h3>Meli Analytics</h3>
+          <p>Pipeline de datos de Mercado Libre: de la limpieza y el análisis estadístico a dashboards que cuentan lo que dicen los datos.</p>
+          <div class="chips"><span>Python</span><span>Pandas</span><span>SQL</span><span>Power BI</span></div>
+          <span class="go">Ver proyecto →</span></div>
+      </a>
+      <a class="card proj t1 rv" href="https://github.com/gomezcelena21/New-Web-Service-" target="_blank" rel="noopener">
+        <div class="shot"><img src="img/dulcemalia.jpg" alt="Captura de Dulce Malia" loading="lazy"></div>
+        <div class="body"><span class="tag">E-commerce</span><h3>Dulce Malia</h3>
+          <p>Tienda completa para una pastelería artesanal, con catálogo, carrito, contacto e identidad visual propia. El proyecto ya no está en línea, por eso comparto el repositorio.</p>
+          <div class="chips"><span>Flask</span><span>PostgreSQL</span><span>JavaScript</span><span>UI/UX</span></div>
+          <span class="go">Ver repositorio →</span></div>
+      </a>
+      <a class="card proj t5 rv" href="https://gomezcelena21.github.io/buenos-aires-turismo/" target="_blank" rel="noopener">
+        <div class="shot"><img src="img/buenosaires.jpg" alt="Captura del sitio de Buenos Aires" loading="lazy"></div>
+        <div class="body"><span class="tag">Sitio web educativo</span><h3>Buenos Aires: historia, color y tradición</h3>
+          <p>Guía web de Caminito, La Boca y San Telmo con un mapa de 51 lugares y cómo llegar en transporte público. Se presentó en una muestra escolar y se repartieron muchos folletos.</p>
+          <div class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+          <span class="go">Ver proyecto →</span></div>
+      </a>
+      <div class="card proj t4 rv">
+        <div class="shot qa"><div class="qs"><b>15</b><span>casos en Zephyr</span></div><div class="qs"><b>5</b><span>bugs en Jira</span></div><div class="qs"><b>NO-GO</b><span>veredicto</span></div></div>
+        <div class="body"><span class="tag">QA Testing</span><h3>Proyecto integrador de Testing QA</h3>
+          <p>Revisé los requerimientos, diseñé pruebas de caja negra (particiones de equivalencia y valores límite) y ejecuté 15 casos en Zephyr. Documenté 5 bugs en Jira y emití un informe de cierre con veredicto NO-GO justificado con datos.</p>
+          <div class="chips"><span>Jira</span><span>Zephyr</span><span>Gherkin</span><span>Caja negra</span></div></div>
+      </div>
     </div>
+    <div class="more"><a class="pill" href="https://github.com/gomezcelena21" target="_blank" rel="noopener">Más proyectos en mi GitHub →</a></div>
+  </div>
+</section>
 
-    <div class="projects-grid">
-
-      <a class="project-card reveal" href="https://dulce-malia.onrender.com" target="_blank">
-        <div class="project-glow"></div>
-        <div class="project-num">Proyecto 001</div>
-        <img src="img/dulcemalia.jpg" alt="Dulce Malia" style="width:100%;height:160px;object-fit:cover;border-radius:3px;margin-bottom:1.25rem;opacity:0.9;">
-        <div class="project-name">Dulce Malia</div>
-        <div class="project-meta">
-          <div class="project-meta-row"><span class="project-meta-label" data-i18n="proj_why">Motivación</span><span class="project-meta-text" data-i18n="dulce_why">Aprender construyendo algo real con identidad visual propia.</span></div>
-          <div class="project-meta-row"><span class="project-meta-label" data-i18n="proj_what">Objetivo</span><span class="project-meta-text" data-i18n="dulce_what">E-commerce completo para una pastelería artesanal con catálogo, carrito y sistema de contacto.</span></div>
+<section id="experiencia">
+  <div class="wrap">
+    <div class="eyebrow">Experiencia</div>
+    <h2>Lo que vengo <span class="gold">construyendo.</span></h2>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when">Mar 2026 – actualidad<small>Proyectos personales y académicos · IFTS 12</small></div>
+        <div>
+          <h3>Desarrolladora de proyectos de Datos e IA</h3>
+          <p>Proyectos académicos y personales de ciencia de datos, IA y desarrollo web: GastronomIA, Meli Analytics (pipeline con Python, Pandas, SQL y Power BI), Dulce Malia, un simulador de partidos con Poisson y Monte Carlo y la guía web de Buenos Aires. También QA manual: 15 casos de prueba en Zephyr y 5 bugs documentados en Jira.</p>
         </div>
-        <div class="project-tags">
-          <span class="chip">JavaScript</span><span class="chip">HTML/CSS</span><span class="chip">Responsive</span><span class="chip">UI/UX</span><span class="chip">Render</span>
-        </div>
-        <span class="project-link" style="margin-top:1rem;display:inline-flex;" data-i18n="proj_view">Ver proyecto en vivo <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:4px;"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-
-      <a class="project-card reveal" href="https://gomezcelena21.github.io/predicador-libertadores-2026/" target="_blank">
-        <div class="project-glow"></div>
-        <div class="project-num">Proyecto 002</div>
-        <img src="img/arena.jpg" alt="Arena Predictiva" style="width:100%;height:160px;object-fit:cover;border-radius:3px;margin-bottom:1.25rem;opacity:0.9;">
-        <div class="project-name">Arena Predictiva</div>
-        <div class="project-meta">
-          <div class="project-meta-row"><span class="project-meta-label" data-i18n="proj_why">Motivación</span><span class="project-meta-text" data-i18n="arena_why">Explorar cómo los datos pueden anticipar comportamientos y escenarios futuros.</span></div>
-          <div class="project-meta-row"><span class="project-meta-label" data-i18n="proj_what">Objetivo</span><span class="project-meta-text" data-i18n="arena_what">Dashboard de predicción con modelo Poisson, datos reales de la Copa Libertadores 2026, simulaciones y bracket interactivo con confianza de IA.</span></div>
-        </div>
-        <div class="project-tags">
-          <span class="chip">Data Science</span><span class="chip">Modelo Poisson</span><span class="chip">IA Aplicada</span><span class="chip">JavaScript</span><span class="chip">Visualización</span>
-        </div>
-        <span class="project-link" style="margin-top:1rem;display:inline-flex;" data-i18n="proj_view">Ver proyecto en vivo <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:4px;"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-
-      <a class="project-card reveal" href="https://gomezcelena21.github.io/EduContext/" target="_blank">
-        <div class="project-glow"></div>
-        <div class="project-num">Proyecto 003</div>
-        <img src="img/educontext.jpg" alt="EduContext" style="width:100%;height:160px;object-fit:cover;border-radius:3px;margin-bottom:1.25rem;opacity:0.9;">
-        <div class="project-name">EduContext</div>
-        <div class="project-meta">
-          <div class="project-meta-row"><span class="project-meta-label" data-i18n="proj_why">Motivación</span><span class="project-meta-text" data-i18n="edu_why">Acercar la tecnología y la IA a más personas, sin importar su perfil o contexto.</span></div>
-          <div class="project-meta-row"><span class="project-meta-label" data-i18n="proj_what">Objetivo</span><span class="project-meta-text" data-i18n="edu_what">Plataforma que adapta herramientas digitales e IA a la profesión y vida real del usuario, con foco en accesibilidad y aprendizaje contextual.</span></div>
-        </div>
-        <div class="project-tags">
-          <span class="chip">IA Aplicada</span><span class="chip">Ed-Tech</span><span class="chip">Human-Centered</span><span class="chip">Accesibilidad</span>
-        </div>
-        <span class="project-link" style="margin-top:1rem;display:inline-flex;" data-i18n="proj_view">Ver proyecto en vivo <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:4px;"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-
-      <a class="project-card reveal" href="https://gomezcelena21.github.io/cg-beauty-lab/" target="_blank">
-        <div class="project-glow"></div>
-        <div class="project-num">Proyecto 004</div>
-        <img src="img/beautylab.jpg" alt="CG Beauty Lab" style="width:100%;height:160px;object-fit:cover;border-radius:3px;margin-bottom:1.25rem;opacity:0.9;">
-        <div class="project-name">CG Beauty Lab</div>
-        <div class="project-meta">
-          <div class="project-meta-row"><span class="project-meta-label" data-i18n="proj_why">Motivación</span><span class="project-meta-text" data-i18n="beauty_why">Transformar información dispersa en aprendizaje accesible para quien lo necesita.</span></div>
-          <div class="project-meta-row"><span class="project-meta-label" data-i18n="proj_what">Objetivo</span><span class="project-meta-text" data-i18n="beauty_what">Plataforma de maquillaje y skincare con guías paso a paso, técnicas y niveles para todo tipo de personas.</span></div>
-        </div>
-        <div class="project-tags">
-          <span class="chip">HTML/CSS</span><span class="chip">JavaScript</span><span class="chip">UI/UX</span><span class="chip">Diseño editorial</span><span class="chip">GitHub Pages</span>
-        </div>
-        <span class="project-link" style="margin-top:1rem;display:inline-flex;" data-i18n="proj_view">Ver proyecto en vivo <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-left:4px;"><path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-
+      </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- SKILLS -->
 <section id="habilidades">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-tag">02</span>
-      <h2 class="section-title" data-i18n="skills_title">Habilidades</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="skills-layout">
-      <div class="skill-group reveal">
-        <div class="skill-group-icon">🔮</div>
-        <div class="skill-group-title" data-i18n="skills_data">Datos &amp; IA</div>
-        <div class="skill-pills">
-          <span class="skill-pill">Python</span><span class="skill-pill">Data Science</span><span class="skill-pill">Big Data</span><span class="skill-pill">Inteligencia Artificial</span><span class="skill-pill">Visualización de datos</span><span class="skill-pill">Bases de datos</span><span class="skill-pill">Prompt Engineering</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <div class="skill-group-icon">✦</div>
-        <div class="skill-group-title" data-i18n="skills_fullstack">Full Stack</div>
-        <div class="skill-pills">
-          <span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">Responsive Design</span><span class="skill-pill">UI/UX</span><span class="skill-pill">Supabase</span><span class="skill-pill">Render</span><span class="skill-pill">Vercel</span><span class="skill-pill">GitHub</span>
-        </div>
-      </div>
-      <div class="skill-group reveal">
-        <div class="skill-group-icon">◈</div>
-        <div class="skill-group-title" data-i18n="skills_soft">Soft Skills</div>
-        <div class="skill-pills">
-          <span class="skill-pill" data-i18n="s1">Curiosidad intelectual</span><span class="skill-pill" data-i18n="s2">Aprendizaje autodidacta</span><span class="skill-pill" data-i18n="s3">Pensamiento analítico</span><span class="skill-pill" data-i18n="s4">Resolución de problemas</span><span class="skill-pill" data-i18n="s5">Creatividad</span><span class="skill-pill" data-i18n="s6">Comunicación</span><span class="skill-pill" data-i18n="s7">Adaptabilidad</span>
-        </div>
-      </div>
+  <div class="wrap">
+    <div class="eyebrow">Habilidades</div>
+    <h2>Herramientas con las que <span class="gold">trabajo.</span></h2>
+    <div class="grid g2">
+      <div class="card t1 rv"><span class="tag">Datos e IA</span>
+        <div class="chips big"><span>Python</span><span>SQL</span><span>Power BI</span><span>Pandas</span><span>Análisis de datos</span><span>Visualización de datos</span><span>Curaduría de datos</span><span>Big Data</span><span>Hadoop · NoSQL</span><span>Web scraping</span><span>Prompt engineering</span></div></div>
+      <div class="card t3 rv"><span class="tag">Desarrollo y nube</span>
+        <div class="chips big"><span>HTML · CSS · JavaScript</span><span>Flask</span><span>PostgreSQL/PostGIS</span><span>Docker</span><span>Programación orientada a objetos</span><span>Servidores y redes</span><span>AWS</span><span>GitHub</span><span>Render · Vercel</span></div></div>
+      <div class="card t2 rv"><span class="tag">QA y procesos</span>
+        <div class="chips big"><span>Jira</span><span>Zephyr</span><span>Casos de prueba</span><span>Gherkin</span><span>Valores límite</span><span>Reporte de bugs</span><span>Ciberseguridad básica</span></div></div>
+      <div class="card t4 rv"><span class="tag">Personales</span>
+        <div class="chips big"><span>Curiosidad intelectual</span><span>Aprendizaje autodidacta</span><span>Pensamiento analítico</span><span>Resolución de problemas</span><span>Creatividad</span><span>Comunicación</span></div></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- EDUCATION -->
 <section id="formacion">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-tag">03</span>
-      <h2 class="section-title" data-i18n="education_title">Formación &amp; Certificaciones</h2>
-      <div class="section-line"></div>
+  <div class="wrap">
+    <div class="eyebrow">Formación</div>
+    <h2>Estudios y <span class="gold">certificaciones.</span></h2>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when">2026 – 2028<small>En curso</small></div>
+        <div><h3>Tecnicatura Superior en Ciencia de Datos e Inteligencia Artificial</h3><div class="org">IFTS 12</div>
+          <p>Análisis de datos, Python, bases de datos, estadística, IA y desarrollo de proyectos aplicados.</p></div>
+      </div>
+      <div class="item rv">
+        <div class="when">Dic 2026<small>481 horas</small></div>
+        <div><h3>Diplomado Técnico en Big Data</h3><div class="org">Capacítate para el Empleo</div>
+          <p>Ocho cursos que cubren el recorrido completo de un dato: de dónde sale, cómo se guarda, cómo se limpia, cómo se analiza y cómo se comunica.</p>
+          <div class="chips"><span>Administración de bases de datos</span><span>Redes de datos</span><span>Administración de servidores</span><span>Programación orientada a objetos</span><span>Curaduría de datos</span><span>Análisis de datos</span><span>Visualización de Big Data</span><span>Hadoop · NoSQL · Web scraping</span></div></div>
+      </div>
     </div>
-    <div class="two-col">
-      <div class="reveal">
-        <div class="edu-item">
-          <div class="edu-name" data-i18n="edu1_name">Data Science &amp; Análisis de Datos</div>
-          <div class="edu-where" data-i18n="edu1_where">Formación en progreso</div>
-          <span class="edu-badge" data-i18n="edu1_badge">En curso</span>
-          <p class="edu-sub">Python · Análisis de datos · IA · Visualización · Bases de datos</p>
-        </div>
-        <div class="edu-item">
-          <div class="edu-name" data-i18n="edu2_name">Diplomatura en Big Data</div>
-          <div class="edu-where" data-i18n="edu2_where">Próximamente</div>
-          <span class="edu-badge" data-i18n="edu2_badge">Planificada</span>
-        </div>
-        <div class="edu-item">
-          <div class="edu-name" data-i18n="edu3_name">Administración Hotelera</div>
-          <div class="edu-where">Eddis Educativa — 2022</div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-name" data-i18n="edu4_name">Educación Secundaria Completa</div>
-          <div class="edu-where">Colegio Gral. San Martín — 2019</div>
-        </div>
-      </div>
-      <div class="reveal">
-        <div class="edu-item">
-          <div class="edu-name" data-i18n="cert1">Introducción a Ciencia de Datos</div>
-          <div class="edu-where">Santander Open Academy</div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-name" data-i18n="cert2">Introducción a Python</div>
-          <div class="edu-where">Santander Open Academy</div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-name" data-i18n="cert3">Introducción a Bases de Datos</div>
-          <div class="edu-where">TodoCode</div>
-        </div>
-        <div class="edu-item">
-          <div class="edu-name" data-i18n="cert4">Data Analysis Lab</div>
-          <div class="edu-where">Unicor Academy</div>
-        </div>
-      </div>
+
+    <h3 class="sub-h">Cursos y certificados</h3>
+    <div class="grid g3">
+      <div class="card cert t2 rv"><h3>Testing QA</h3><div class="org">Talento Tech · Agencia de Habilidades para el Futuro</div><p>Testing estático y dinámico, Jira, Zephyr y gestión de defectos.</p></div>
+      <div class="card cert t3 rv"><h3>IA sin Límites · AI Fundamentals</h3><div class="org">AWS Entrena LATAM</div><p>Más de 8 horas de IA generativa en la nube de AWS: modelos fundacionales, prompts, agentes e IA responsable.</p></div>
+      <div class="card cert t1 rv"><h3>Tecnologías Emergentes</h3><div class="org">Agencia de Habilidades para el Futuro</div><p>10 horas con examen final aprobado: IA, blockchain, IoT y 5G, robótica, impresión 3D y realidad virtual.</p></div>
+      <div class="card cert t4 rv"><h3>Ciberseguridad y gestión de riesgos</h3><div class="org">Fundación YPF</div><p>Cuatro módulos y un análisis de riesgo integrador, desde los activos hasta el plan de acción.</p></div>
+      <div class="card cert t6 rv"><h3>Crear contenido irresistible</h3><div class="org">Canva Design School</div><p>Curso de diseño para seguir sumando herramientas a algo que practico hace tiempo.</p></div>
+      <div class="card cert t5 rv"><h3>LinkedIn: tu perfil profesional</h3><div class="org">Proyectate · BA Joven</div><p>Taller de perfil profesional y mentoría virtual con el GCBA.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:22px">
+      <div class="item rv" style="grid-template-columns:1fr"><div><h3>Formación anterior</h3>
+        <p>Administración Hotelera · Eddis Educativa (2022)<br>Educación Secundaria Completa · Colegio Gral. San Martín (2019)<br>Cursos de Santander Open Academy, TodoCode y Unicor Academy en ciencia de datos, Python y bases de datos.</p></div></div>
+      <div class="item rv" style="grid-template-columns:1fr"><div><h3>Idiomas</h3>
+        <p>Español: nativo<br>Italiano: básico (Duolingo, score 20)</p></div></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- LANGUAGES -->
-<section>
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-tag">04</span>
-      <h2 class="section-title" data-i18n="lang_title">Idiomas</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="lang-row reveal">
-      <div class="lang-card"><div class="lang-name" data-i18n="lang_es">Español</div><div class="lang-level" data-i18n="lang_native">Nativo</div><div class="lang-dots"><div class="ldot on"></div><div class="ldot on"></div><div class="ldot on"></div><div class="ldot on"></div><div class="ldot on"></div></div></div>
-      <div class="lang-card"><div class="lang-name" data-i18n="lang_en">Inglés</div><div class="lang-level" data-i18n="lang_basic">Básico</div><div class="lang-dots"><div class="ldot on"></div><div class="ldot"></div><div class="ldot"></div><div class="ldot"></div><div class="ldot"></div></div></div>
-      <div class="lang-card"><div class="lang-name" data-i18n="lang_it">Italiano</div><div class="lang-level" data-i18n="lang_basic">Básico</div><div class="lang-dots"><div class="ldot on"></div><div class="ldot"></div><div class="ldot"></div><div class="ldot"></div><div class="ldot"></div></div></div>
-      <div class="lang-card"><div class="lang-name" data-i18n="lang_pt">Portugués</div><div class="lang-level" data-i18n="lang_basic">Básico</div><div class="lang-dots"><div class="ldot on"></div><div class="ldot"></div><div class="ldot"></div><div class="ldot"></div><div class="ldot"></div></div></div>
+<section id="servicios" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta rv" style="padding:clamp(30px,5vw,52px) clamp(22px,5vw,50px)">
+      <div class="eyebrow">Servicios</div>
+      <h2>¿Buscás diseño o una web para tu <span class="gold">proyecto?</span></h2>
+      <p class="lead">Además de lo técnico, ofrezco diseño y desarrollo web a medida en CG Studio: identidad, piezas gráficas, sitios y plataformas.</p>
+      <div class="btns"><a class="pill solid" href="https://cgstudio-design.vercel.app/" target="_blank" rel="noopener">Conocer CG Studio →</a></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- CONTACT -->
 <section id="contacto">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="section-tag">05</span>
-      <h2 class="section-title" data-i18n="contact_title">Contacto</h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;" class="reveal">
-
-      <div>
-        <p style="font-family:var(--display);font-style:italic;font-size:1.5rem;font-weight:300;color:var(--lila);margin-bottom:1rem;line-height:1.4;" data-i18n="contact_phrase">¿Tenés un proyecto en mente o querés conectar?</p>
-        <p style="font-size:0.9rem;line-height:1.8;color:rgba(245,240,255,0.65);margin-bottom:2rem;" data-i18n="contact_desc">Estoy abierta a colaboraciones, oportunidades y conversaciones sobre tecnología, datos e IA. Escribime y con gusto respondo.</p>
-        <div style="display:flex;flex-direction:column;gap:1rem;">
-          <a class="contact-card" href="mailto:celenagomez.1712@gmail.com">
-            <div class="contact-icon">✉</div>
-            <div><div class="contact-label">Email</div><div class="contact-value" data-i18n="contact_email_label">Escribime por email</div></div>
-          </a>
-          <a class="contact-card" href="https://www.linkedin.com/in/celena-gomez-535a353b3/" target="_blank">
-            <div class="contact-icon">in</div>
-            <div><div class="contact-label">LinkedIn</div><div class="contact-value">Celena Gómez</div></div>
-          </a>
-          <a class="contact-card" href="https://github.com/gomezcelena21" target="_blank">
-            <div class="contact-icon">⌥</div>
-            <div><div class="contact-label">GitHub</div><div class="contact-value">gomezcelena21</div></div>
-          </a>
-        </div>
-      </div>
-
-      <form action="https://formspree.io/f/mrednpdl" method="POST" id="contactForm">
-        <div style="display:flex;flex-direction:column;gap:1.25rem;">
-          <div>
-            <label style="font-size:0.65rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--violet);display:block;margin-bottom:0.5rem;" data-i18n="form_name">Nombre</label>
-            <input type="text" name="nombre" required data-i18n-placeholder="form_name_ph" placeholder="Tu nombre"
-              style="width:100%;padding:0.85rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;color:var(--white);font-family:var(--body);font-size:0.88rem;outline:none;transition:border-color 0.25s;"
-              onfocus="this.style.borderColor='rgba(168,85,247,0.5)'" onblur="this.style.borderColor='rgba(168,85,247,0.18)'">
-          </div>
-          <div>
-            <label style="font-size:0.65rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--violet);display:block;margin-bottom:0.5rem;" data-i18n="form_email">Email</label>
-            <input type="email" name="email" required data-i18n-placeholder="form_email_ph" placeholder="tu@email.com"
-              style="width:100%;padding:0.85rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;color:var(--white);font-family:var(--body);font-size:0.88rem;outline:none;transition:border-color 0.25s;"
-              onfocus="this.style.borderColor='rgba(168,85,247,0.5)'" onblur="this.style.borderColor='rgba(168,85,247,0.18)'">
-          </div>
-          <div>
-            <label style="font-size:0.65rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--violet);display:block;margin-bottom:0.5rem;" data-i18n="form_subject">Asunto</label>
-            <input type="text" name="asunto" data-i18n-placeholder="form_subject_ph" placeholder="¿De qué querés hablar?"
-              style="width:100%;padding:0.85rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;color:var(--white);font-family:var(--body);font-size:0.88rem;outline:none;transition:border-color 0.25s;"
-              onfocus="this.style.borderColor='rgba(168,85,247,0.5)'" onblur="this.style.borderColor='rgba(168,85,247,0.18)'">
-          </div>
-          <div>
-            <label style="font-size:0.65rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--violet);display:block;margin-bottom:0.5rem;" data-i18n="form_message">Mensaje</label>
-            <textarea name="mensaje" rows="5" required data-i18n-placeholder="form_message_ph" placeholder="Contame tu idea o proyecto..."
-              style="width:100%;padding:0.85rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:4px;color:var(--white);font-family:var(--body);font-size:0.88rem;outline:none;transition:border-color 0.25s;resize:vertical;"
-              onfocus="this.style.borderColor='rgba(168,85,247,0.5)'" onblur="this.style.borderColor='rgba(168,85,247,0.18)'"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="form_send">✉ Enviar mensaje</button>
-          <p id="formMsg" style="display:none;font-size:0.82rem;text-align:center;color:var(--lila);padding:0.75rem;border:1px solid var(--border);border-radius:4px;"></p>
-        </div>
+  <div class="wrap">
+    <div class="cta rv">
+      <div class="eyebrow">Contacto</div>
+      <h2>¿Tenés un proyecto o querés <span class="gold">conectar?</span></h2>
+      <p class="lead">Estoy abierta a colaboraciones, oportunidades y conversaciones sobre datos, IA y tecnología. Escribime y con gusto respondo.</p>
+      <form class="cform" action="https://formspree.io/f/mrednpdl" method="POST" id="contactForm">
+        <div><label for="f-nombre">Nombre</label><input id="f-nombre" type="text" name="nombre" required placeholder="Tu nombre"></div>
+        <div><label for="f-email">Email</label><input id="f-email" type="email" name="email" required placeholder="tu@email.com"></div>
+        <div><label for="f-asunto">Asunto</label><input id="f-asunto" type="text" name="asunto" placeholder="¿De qué querés hablar?"></div>
+        <div><label for="f-mensaje">Mensaje</label><textarea id="f-mensaje" name="mensaje" rows="5" required placeholder="Contame tu idea o proyecto..."></textarea></div>
+        <button type="submit" class="pill solid">✉ Enviar mensaje</button>
+        <p id="formMsg"></p>
       </form>
-
+      <p class="or">También me encontrás en:</p>
+      <div class="btns">
+        <a class="pill" href="https://www.linkedin.com/in/celena-gomez/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="pill" href="https://github.com/gomezcelena21" target="_blank" rel="noopener">GitHub</a>
+        <a class="pill" href="https://cgstudio-design.vercel.app/" target="_blank" rel="noopener">CG Studio</a>
+        <a class="pill solid" href="cv/CV-Celena-Belen-Gomez.pdf" download>Descargar CV PDF</a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="container">
-    <p class="footer-quote" data-i18n="footer_quote">"La tecnología tiene sentido cuando mejora la vida de las personas."</p>
-    <p class="footer-copy">Celena Belén Gómez &nbsp;·&nbsp; Buenos Aires, Argentina &nbsp;·&nbsp; 2026</p>
+  <div class="wrap">
+    Celena Belén Gómez · Lomas de Zamora, Argentina · 2026
   </div>
 </footer>
-
+</div>
 <script>
-  // Hamburger menu
-  function toggleMenu() {
-    const nav = document.getElementById('navLinks');
-    const btn = document.getElementById('hamburger');
-    nav.classList.toggle('open');
-    btn.classList.toggle('open');
-  }
-
-  // Close menu when clicking a nav link
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('navLinks').classList.remove('open');
-      document.getElementById('hamburger').classList.remove('open');
-    });
+(function(){
+  var form=document.getElementById('contactForm'); if(!form) return;
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var btn=form.querySelector('button[type="submit"]'), msg=document.getElementById('formMsg');
+    btn.disabled=true; var label=btn.textContent; btn.textContent='...';
+    try{
+      var res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+      if(res.ok){msg.textContent='¡Mensaje enviado! Te respondo a la brevedad.'; form.reset();}
+      else{msg.textContent='Algo salió mal. Intentá de nuevo o escribime por LinkedIn.';}
+    }catch(err){msg.textContent='Algo salió mal. Intentá de nuevo o escribime por LinkedIn.';}
+    msg.style.display='block'; btn.disabled=false; btn.textContent=label;
   });
-
-  // Form submission
-  const form = document.getElementById('contactForm');
-  if (form) {
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      const msg = document.getElementById('formMsg');
-      btn.disabled = true;
-      btn.textContent = '...';
-      try {
-        const res = await fetch(form.action, {
-          method: 'POST',
-          body: new FormData(form),
-          headers: { 'Accept': 'application/json' }
-        });
-        const t = translations[currentLang];
-        if (res.ok) {
-          msg.textContent = t.form_success;
-          msg.style.display = 'block';
-          form.reset();
-        } else {
-          msg.textContent = t.form_error;
-          msg.style.display = 'block';
-        }
-      } catch {
-        document.getElementById('formMsg').textContent = translations[currentLang].form_error;
-        document.getElementById('formMsg').style.display = 'block';
-      }
-      btn.disabled = false;
-      btn.textContent = translations[currentLang].form_send;
-    });
-  }
-
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) {
-        setTimeout(() => e.target.classList.add('up'), i * 60);
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => obs.observe(el));
-
-  // i18n
-  const translations = {
-    es: {
-      nav_about: "Sobre mí", nav_projects: "Proyectos", nav_skills: "Habilidades", nav_education: "Formación", nav_contact: "Contacto",
-      hero_location: "Buenos Aires, Argentina",
-      hero_subtitle: "Data Science · IA · Tecnología con propósito",
-      hero_bio: "Curiosa por naturaleza. Aprendo construyendo, conecto disciplinas distintas y uso datos e inteligencia artificial para comprender patrones y construir tecnología que mejore la vida de las personas.",
-      hero_cta_contact: "✉ Escribime", hero_cta_cv_word: "⬇ CV Word", hero_cta_cv_pdf: "⬇ CV PDF",
-      about_title: "Sobre mí",
-      about_phrase: '"Comprender patrones para construir tecnología con propósito."',
-      about_p1: "Desde pequeña tuve una curiosidad constante por entender cómo funcionan las cosas. Esa misma curiosidad me llevó, años después, a descubrir la Ciencia de Datos y la Inteligencia Artificial como herramientas para comprender comportamientos, sistemas y personas.",
-      about_p2: "No espero que una institución me enseñe todo. Diseño mi propio recorrido de aprendizaje, conecto disciplinas que aparentemente no tienen relación, y construyo proyectos reales para entender en profundidad. Aprendo porque quiero comprender, no solo porque quiero saber hacer.",
-      about_p3: "Hoy estoy formándome en Data Science y Big Data, con foco en IA aplicada, análisis de comportamientos y tecnología centrada en las personas. Mi objetivo no es una herramienta. Mi objetivo es el impacto.",
-      pillar1_title: "Curiosidad intelectual", pillar1_desc: "Busco patrones, reglas y explicaciones en todo lo que me rodea. Esa tendencia hoy se expresa en Data Science e IA.",
-      pillar2_title: "Aprendizaje autodirigido", pillar2_desc: "Diseño mis propios programas de estudio. Uso IA como herramienta de aprendizaje y aprendo mediante proyectos reales.",
-      pillar3_title: "Tecnología con propósito", pillar3_desc: "La tecnología no es el objetivo. Es la herramienta para comprender, resolver problemas y generar impacto positivo en las personas.",
-      pillar4_title: "Comprensión de patrones", pillar4_desc: "Me interesa entender por qué ocurren las cosas, qué datos explican un comportamiento y cómo la IA puede ayudar a aprender mejor.",
-      projects_title: "Proyectos destacados",
-      proj_why: "Motivación", proj_what: "Objetivo", proj_view: "Ver proyecto en vivo",
-      dulce_why: "Aprender construyendo algo real con identidad visual propia.",
-      dulce_what: "E-commerce completo para una pastelería artesanal con catálogo, carrito y sistema de contacto.",
-      arena_why: "Explorar cómo los datos pueden anticipar comportamientos y escenarios futuros.",
-      arena_what: "Dashboard de predicción con modelo Poisson, datos reales de la Copa Libertadores 2026, simulaciones y bracket interactivo con confianza de IA.",
-      edu_why: "Acercar la tecnología y la IA a más personas, sin importar su perfil o contexto.",
-      edu_what: "Plataforma que adapta herramientas digitales e IA a la profesión y vida real del usuario, con foco en accesibilidad y aprendizaje contextual.",
-      beauty_why: "Transformar información dispersa en aprendizaje accesible para quien lo necesita.",
-      beauty_what: "Plataforma de maquillaje y skincare con guías paso a paso, técnicas y niveles para todo tipo de personas.",
-      skills_title: "Habilidades", skills_data: "Datos & IA", skills_fullstack: "Full Stack", skills_soft: "Soft Skills",
-      s1:"Curiosidad intelectual",s2:"Aprendizaje autodidacta",s3:"Pensamiento analítico",s4:"Resolución de problemas",s5:"Creatividad",s6:"Comunicación",s7:"Adaptabilidad",
-      education_title: "Formación & Certificaciones",
-      edu1_name:"Data Science & Análisis de Datos",edu1_where:"Formación en progreso",edu1_badge:"En curso",
-      edu2_name:"Diplomatura en Big Data",edu2_where:"Próximamente",edu2_badge:"Planificada",
-      edu3_name:"Administración Hotelera",edu4_name:"Educación Secundaria Completa",
-      cert1:"Introducción a Ciencia de Datos",cert2:"Introducción a Python",cert3:"Introducción a Bases de Datos",cert4:"Data Analysis Lab",
-      lang_title:"Idiomas",lang_es:"Español",lang_en:"Inglés",lang_it:"Italiano",lang_pt:"Portugués",lang_native:"Nativo",lang_basic:"Básico",
-      contact_title:"Contacto",contact_portfolio:"Portfolio",
-      contact_email_label:"Escribime por email",
-      contact_desc:"Estoy abierta a colaboraciones, oportunidades y conversaciones sobre tecnología, datos e IA. Escribime y con gusto respondo.",
-      form_name:"Nombre",form_name_ph:"Tu nombre",
-      form_email:"Email",form_email_ph:"tu@email.com",
-      form_subject:"Asunto",form_subject_ph:"¿De qué querés hablar?",
-      form_message:"Mensaje",form_message_ph:"Contame tu idea o proyecto...",
-      form_send:"✉ Enviar mensaje",
-      form_success:"¡Mensaje enviado! Te respondo a la brevedad.",
-      form_error:"Algo salió mal. Intentá de nuevo o escribime directo al email.",
-      footer_quote:'"La tecnología tiene sentido cuando mejora la vida de las personas."'
-    },
-    en: {
-      nav_about: "About", nav_projects: "Projects", nav_skills: "Skills", nav_education: "Education", nav_contact: "Contact",
-      hero_location: "Buenos Aires, Argentina",
-      hero_subtitle: "Data Science · AI · Technology with Purpose",
-      hero_bio: "Naturally curious. I learn by building, connect different disciplines, and use data and artificial intelligence to understand patterns and create technology that improves people's lives.",
-      hero_cta_contact: "✉ Contact me", hero_cta_cv_word: "⬇ CV Word", hero_cta_cv_pdf: "⬇ CV PDF",
-      about_title: "About me",
-      about_phrase: '"Understanding patterns to build technology with purpose."',
-      about_p1: "From an early age I had a constant curiosity about understanding how things work. That same curiosity led me, years later, to discover Data Science and Artificial Intelligence as tools for understanding behaviors, systems, and people.",
-      about_p2: "I don't wait for an institution to teach me everything. I design my own learning path, connect disciplines that seemingly have no relation, and build real projects to understand deeply. I learn because I want to understand, not just because I want to know how to do things.",
-      about_p3: "Today I'm training in Data Science and Big Data, with a focus on applied AI, behavioral analysis and human-centered technology. My goal is not a tool. My goal is impact.",
-      pillar1_title: "Intellectual curiosity", pillar1_desc: "I look for patterns, rules and explanations in everything around me. That tendency now expresses itself through Data Science and AI.",
-      pillar2_title: "Self-directed learning", pillar2_desc: "I design my own study programs. I use AI as a learning tool and learn through real projects.",
-      pillar3_title: "Technology with purpose", pillar3_desc: "Technology is not the goal. It's the tool to understand, solve problems and generate a positive impact on people.",
-      pillar4_title: "Pattern recognition", pillar4_desc: "I'm interested in understanding why things happen, what data explains a behavior and how AI can help people learn better.",
-      projects_title: "Featured Projects",
-      proj_why: "Motivation", proj_what: "Goal", proj_view: "View live project",
-      dulce_why: "Learn by building something real with its own visual identity.",
-      dulce_what: "Full e-commerce for an artisan pastry shop with catalog, cart and contact system.",
-      arena_why: "Explore how data can anticipate behaviors and future scenarios.",
-      arena_what: "Prediction dashboard using Poisson model, real Copa Libertadores 2026 data, match simulations and interactive bracket with AI confidence.",
-      edu_why: "Bring technology and AI closer to more people, regardless of their background or context.",
-      edu_what: "Platform that adapts digital tools and AI to the user's profession and real life, focused on accessibility and contextual learning.",
-      beauty_why: "Transform scattered information into accessible learning for those who need it.",
-      beauty_what: "Makeup and skincare platform with step-by-step guides, techniques and levels for all types of people.",
-      skills_title: "Skills", skills_data: "Data & AI", skills_fullstack: "Full Stack", skills_soft: "Soft Skills",
-      s1:"Intellectual curiosity",s2:"Self-directed learning",s3:"Analytical thinking",s4:"Problem solving",s5:"Creativity",s6:"Communication",s7:"Adaptability",
-      education_title: "Education & Certifications",
-      edu1_name:"Data Science & Data Analysis",edu1_where:"Training in progress",edu1_badge:"In progress",
-      edu2_name:"Big Data Diploma",edu2_where:"Coming soon",edu2_badge:"Planned",
-      edu3_name:"Hotel Management",edu4_name:"Secondary Education Complete",
-      cert1:"Introduction to Data Science",cert2:"Introduction to Python",cert3:"Introduction to Databases",cert4:"Data Analysis Lab",
-      lang_title:"Languages",lang_es:"Spanish",lang_en:"English",lang_it:"Italian",lang_pt:"Portuguese",lang_native:"Native",lang_basic:"Basic",
-      contact_title:"Contact",contact_portfolio:"Portfolio",
-      contact_email_label:"Send me an email",
-      contact_desc:"I'm open to collaborations, opportunities and conversations about technology, data and AI. Write to me and I'll be happy to respond.",
-      form_name:"Name",form_name_ph:"Your name",
-      form_email:"Email",form_email_ph:"your@email.com",
-      form_subject:"Subject",form_subject_ph:"What would you like to talk about?",
-      form_message:"Message",form_message_ph:"Tell me about your idea or project...",
-      form_send:"✉ Send message",
-      form_success:"Message sent! I'll get back to you shortly.",
-      form_error:"Something went wrong. Please try again or email me directly.",
-      footer_quote:'"Technology makes sense when it improves people\'s lives."'
-    }
-  };
-
-  let currentLang = 'es';
-
-  function toggleLang() {
-    currentLang = currentLang === 'es' ? 'en' : 'es';
-    document.getElementById('langBtn').textContent = currentLang === 'es' ? 'EN' : 'ES';
-    document.documentElement.lang = currentLang;
-    const t = translations[currentLang];
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (t[key] !== undefined) el.innerHTML = t[key];
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      if (t[key] !== undefined) el.placeholder = t[key];
-    });
-  }
+})();
 </script>
 </body>
 </html>
